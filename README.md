@@ -131,7 +131,7 @@ npm -v
 Escolha uma pasta no seu computador, abra o terminal (PowerShell, CMD ou Git Bash) e execute:
 
 ```bash
-git clone https://github.com/andersonrmgomes/Sistema_oficina.git
+git clone https://github.com/NycolasLima2/Prova-nycolas3.git
 ```
 
 Em seguida, entre na pasta criada pelo Git:
