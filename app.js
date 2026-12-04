@@ -201,16 +201,23 @@ APP.get('/veiculo/lista', verificarLogin, async(req, res) => {
     res.render('veiculo/listar.ejs', {dados, busca,usuario: req.session.usuario});
 });
 
-APP.get('/veiculo/criar', verificarLogin, (req, res) => {
-    res.render('veiculo/criar.ejs', {usuario: req.session.usuario});
+APP.get('/veiculo/criar', verificarLogin, async (req, res) => {
+    const [clientes] = await conn.query('SELECT idCliente, nome FROM cliente');
+    res.render('veiculo/criar.ejs', { clientes, usuario: req.session.usuario });
 });
 
 APP.post('/veiculo/criar', verificarLogin, async (req, res) => {
-    const { modelo ,marca, placa, ano} = req.body;
-    const cmd = 'INSERT INTO veiculo (modelo, marca, placa, ano) VALUES (?, ?, ?, ?)';
-    await conn.query(cmd, [modelo ,marca, placa, ano]);
+    console.log('Dados recebidos do formulário:', req.body);
+    const { modelo, marca, placa, ano, idCliente } = req.body;
+
+    if (!idCliente) {
+        return res.send('Erro: Nenhum cliente foi selecionado ou o campo name="idCliente" está faltando no HTML.');
+    }
+
+    const cmd = 'INSERT INTO veiculo (modelo, marca, placa, ano, idCliente) VALUES (?, ?, ?, ?, ?)';
+    await conn.query(cmd, [modelo, marca, placa, ano, idCliente]);
     
-    res.redirect('veiculo/lista');
+    res.redirect('/veiculo/lista');
 });
 
 APP.get('/veiculo/editar/:id', verificarLogin, async (req, res) => {
@@ -255,8 +262,71 @@ APP.post('/veiculo/apagar', verificarLogin, async (req, res) => {
 //ROTAS DE AGENDAMENTOS
 //=======================================
 
-APP.get('/agendamento/lista', verificarLogin, (req, res) => {
-    res.render('agendamentos/lista.ejs', { usuario: req.session.usuario });
+APP.get('/agendamento/lista', verificarLogin, async (req, res) => {
+    const busca = req.query.busca || '';
+    const cmd = busca
+        ? 'SELECT  * FROM agendamento WHERE Data LIKE ?'
+        : 'SELECT  * FROM agendamento';
+    const params = busca ? [`%${busca}%`, `%${busca}%`] : [];
+    const [dados] = await conn.query(cmd, params);
+    
+    res.render('agendamentos/lista.ejs', { dados, usuario: req.session.usuario });
+});
+
+APP.get('/agendamento/criar', verificarLogin, async (req, res) => {
+    const [veiculos] = await conn.query('SELECT idVeiculo, modelo FROM veiculo');
+    res.render('agendamento/criar.ejs', { veiculos, usuario: req.session.usuario });
+});
+
+APP.post('/agendamento/criar', verificarLogin, async (req, res) => {
+    console.log('Dados recebidos do formulário:', req.body);
+    const { data, servico, Veiculo_idVeiculo } = req.body;
+
+    if (!Veiculo_idVeiculo) {
+        return res.send('Erro: Nenhum veículo foi selecionado ou o campo name="Veiculo_idVeiculo" está faltando no HTML.');
+    }
+
+    const cmd = 'INSERT INTO agendamento (Data, servico, Veiculo_idVeiculo) VALUES (?, ?, ?)';
+    await conn.query(cmd, [data, servico, Veiculo_idVeiculo ]);
+    
+    res.redirect('/agendamento/lista');
+});
+
+APP.get('/agendamento/editar/:id', verificarLogin, async (req, res) => {
+    const id = req.params.id;
+    const [rows] = await conn.query('SELECT * FROM agendamento WHERE idAgendamento = ?', [id]);
+    if (rows.length === 0) {
+        return res.redirect('/agendamento/lista');
+    }
+    const dado = rows[0];
+    
+    res.render('agendamento/editar.ejs', {dado, usuario: req.session.usuario });
+});
+
+APP.post('/agendamento/editar', verificarLogin, async (req, res) => {
+    const { id, Data, servico} = req.body;
+    const cmd = 'UPDATE veiculo SET Data = ?, servico = ? WHERE idAgendamento = ?';
+    await conn.query(cmd, [ id, Data, servico]);
+
+    res.redirect('agendamento/listar');
+});
+
+APP.get('/agendamento/apagar/:id', verificarLogin, async (req, res) => {
+    const id = req.params.id;
+    const [rows] = await conn.query('SELECT * FROM veiculo WHERE idAgendamento = ?', [id]);
+
+    if (rows.length === 0) {
+        return res.redirect('agendamento/listar');
+    }
+
+    res.render('agendamento/apagar.ejs', { dado: rows[0], usuario: req.session.usuario });
+});
+
+APP.post('/agendamento/apagar', verificarLogin, async (req, res) => {
+    const { id } = req.body;
+    await conn.query('DELETE FROM veiculo WHERE idAgendamento = ?', [id]);
+
+    res.redirect('agendamento/listar');
 });
 //=======================================
 //INICIALIZAÇÃO DO SERVIDOR

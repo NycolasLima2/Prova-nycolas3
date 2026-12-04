@@ -1,41 +1,50 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/css/style.css">
     <title>Novo Veículo - Oficina Mecânica</title>
 </head>
+
 <body class="pagina-interna">
     <%- include('../partials/topo', { paginaAtiva: 'veiculo' }) %>
-    <main class="container">
-        <div class="cabecalho-lista">
-            <h2>Cadastrar Novo Cliente</h2>
-            <a href="/veiculo/lista" class="btn-voltar">Voltar à Lista</a>
-        </div>
-        <div class="form-card">
-            <form action="/veiculo/criar" method="POST">
-                <label for="nome">Modelo do Veiculo:</label>
-                <input type="text" id="modelo" name="modelo" 
-                required placeholder="Digite o modelo do Veiculo"   >
-                
-                <label for="cpf">Marca:</label>
-                <input type="text" id="marca" name="marca" 
-                required placeholder="Digite a Marca do Veiculo" >
-                
-                <label for="telefone">Placa:</label>
-                <input type="text" id="placa" name="placa" 
-                required placeholder="Digite a placa do Veiculo" >
-                
-                <label for="email">Ano:</label>
-                <input type="date" id="ano" name="ano" 
-                required placeholder="Digite o ano de versão do Veiculo" >
-                
-                <button type="submit" class="btn-salvar">Salvar</button>
+        <main class="container">
+            <div class="cabecalho-lista">
+                <h2>Cadastrar Cliente relacionado</h2>
+                <a href="/veiculo/lista" class="btn-voltar">Voltar à Lista</a>
+            </div>
+            <div class="form-card">
+                <form action="/veiculo/criar" method="POST">
+                    <label for="idCliente">Cliente (Proprietário):</label>
+                    <select name="idCliente" id="idCliente" required>
+                        <option value="">Selecione um cliente...</option>
+                        <% clientes.forEach(cliente=> { %>
+                            <option value="<%= cliente.idCliente %>">
+                                <%= cliente.nome %>
+                            </option>
+                            <% }) %>
+                    </select>
 
-            </form>
-        </div>
-    </main>
-    <%- include('../partials/rodape') %>
+                    <label for="nome">Modelo do Veiculo:</label>
+                    <input type="text" id="modelo" name="modelo" required placeholder="Digite o modelo do Veiculo">
+
+                    <label for="cpf">Marca:</label>
+                    <input type="text" id="marca" name="marca" required placeholder="Digite a Marca do Veiculo">
+
+                    <label for="telefone">Placa:</label>
+                    <input type="text" id="placa" name="placa" required placeholder="Digite a placa do Veiculo">
+
+                    <label for="email">Ano:</label>
+                    <input type="date" id="ano" name="ano" required placeholder="Digite o ano de versão do Veiculo">
+
+                    <button type="submit" class="btn-salvar">Salvar</button>
+
+                </form>
+            </div>
+        </main>
+        <%- include('../partials/rodape') %>
 </body>
+
 </html>

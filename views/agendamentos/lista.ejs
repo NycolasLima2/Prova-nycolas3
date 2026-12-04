@@ -8,6 +8,60 @@
 </head>
 <body class="pagina-interna">
     <%- include('../partials/topo', { paginaAtiva: 'agendamentos' }) %>
+    <main class="container">
+        <div class="cabecalho-lista">
+            <h2>Lista de veiculo</h2>
+            <a href="/agendamento/criar" class="btn-novo">+ Novo agendamento</a>
+        </div>
+
+        <!-- Recurso de Busca -->
+        <form action="/agendamento/listar" method="GET" class="form-busca">
+            <input 
+                type="text" 
+                name="busca" 
+                placeholder="Buscar por agendamento..." 
+                value="<%= busca %>"
+            >
+            <button type="submit">Buscar</button>
+            <% if (busca) { %>
+                <a href="/agendamento/listar" class="btn-limpar">Limpar</a>
+            <% } %>
+        </form>
+
+        <!-- Tabela de Clientes -->
+        <table class="tabela">
+            <thead>
+                <tr>
+                    
+                    <th>Modelo</th>
+                    <th>Marca</th>
+                    <th>Placa</th>
+                    <th>versão (ano)</th>
+                    
+                </tr>
+            </thead>
+            <tbody>
+                <% if (dados.length === 0) { %>
+                    <tr>
+                        <td colspan="5" style="text-align: center;">Nenhum Veiculo encontrado.</td>
+                    </tr>
+                <% } else { %>
+                    <% for (let dado of dados) { %>
+                        <tr>
+                            <td><%= dado.modelo %></td>
+                            <td><%= dado.Marca %></td>
+                            <td><%= dado.Placa %></td>
+                            <td><%= dado.ano %></td>
+                            <td class="acoes">
+                                <a href="/agendamento/editar/<%= dado.idAgendamento %>" class="btn-editar">Editar</a>
+                                <a href="/agendamento/apagar/<%= dado.idAgendamento %>" class="btn-apagar">Apagar</a>
+                            </td>
+                        </tr>
+                    <% } %>
+                <% } %>
+            </tbody>
+        </table>
+    </main>
     <%- include('../partials/rodape') %>
 </body>
 </html>

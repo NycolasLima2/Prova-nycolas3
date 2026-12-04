@@ -8,6 +8,26 @@
 </head>
 <body class="pagina-interna">
     <%- include('../partials/topo', { paginaAtiva: 'agendamentos' }) %>
+    <main class="container">
+        <div class="cabecalho-lista">
+            <h2>Editar Cliente</h2>
+            <a href="/agendamento/lista" class="btn-limpar">Voltar</a>
+        </div>
+
+        <div class="form-card">
+            <form action="/agendamento/editar" method="POST">
+                <input type="hidden" name="id" value="<%= dado.idAgendamento %>">
+
+                <label for="serviço">serviço</label>
+                <input type="text" name="serviço" id="serviço" required value="<%= dado.servico %>">
+
+                <label for="data">Data</label>
+                <input type="date" name="data" id="data" value="<%= dado.data %>">
+
+                <button type="submit">Salvar Alterações</button>
+            </form>
+        </div>
+    </main>
     <%- include('../partials/rodape') %>
 </body>
 </html>

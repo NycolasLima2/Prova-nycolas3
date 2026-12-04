@@ -8,6 +8,34 @@
 </head>
 <body class="pagina-interna">
     <%- include('../partials/topo', { paginaAtiva: 'agendamentos' }) %>
+    <main class="container">
+            <div class="cabecalho-lista">
+                <h2>Cadastrar Cliente relacionado</h2>
+                <a href="/agendamento/lista" class="btn-voltar">Voltar à Lista</a>
+            </div>
+            <div class="form-card">
+                <form action="/agendamento/criar" method="POST">
+                    <label for="idVeiculo">Cliente (Proprietário):</label>
+                    <select name="idVeiculo" id="idVeiculo" required>
+                        <option value="">Selecione um Veiculo...</option>
+                        <% clientes.forEach(veiculo=> { %>
+                            <option value="<%= veiculo.idVeiculo %>">
+                                <%= veiculo.modelo %>
+                            </option>
+                            <% }) %>
+                    </select>
+
+                    <label for="nome">Modelo do Veiculo:</label>
+                    <input type="text" id="modelo" name="modelo" required placeholder="Digite o modelo do Veiculo">
+
+                    <label for="email">Ano:</label>
+                    <input type="date" id="ano" name="ano" required placeholder="Digite o ano de versão do Veiculo">
+
+                    <button type="submit" class="btn-salvar">Salvar</button>
+
+                </form>
+            </div>
+        </main>
     <%- include('../partials/rodape') %>
 </body>
 </html>
