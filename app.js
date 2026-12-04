@@ -46,6 +46,11 @@ function criptografarCPF(cpf) {
   return iv.toString('hex') + ':' + encrypted;
 }
 function descriptografarCPF(encryptedCPF) {
+  //identificação de undefined para string vazia
+  if (!encryptedCPF || typeof encryptedCPF !== 'string' || !encryptedCPF.includes(':')){
+    return encryptedCPF || '';
+  }
+
   const [ivHex, encrypted] = encryptedCPF.split(':');
   const iv = Buffer.from(ivHex, 'hex');
   const decipher = crypto.createDecipheriv(ALGORITHM, CHAVE, iv);
@@ -123,7 +128,8 @@ APP.get('/cliente/lista',verificarLogin, async (req, res) => {
     const [dados] = await conn.query(cmd, params);
     //descriptofrafar o CPF antes de enviar para a tela
     dados.forEach(cliente => {
-        cliente.cpf = descriptografarCPF(cliente.cpf);
+        const cpfBanco = cliente.cpf || cliente.CPF;
+        cliente.cpf = descriptografarCPF(cpfBanco);
     });
     res.render('clientes/lista.ejs', {dados, busca,usuario: req.session.usuario});
 });
@@ -197,4 +203,3 @@ APP.listen(3000, () => {
 APP.get('/', verificarLogin, (req, res) => {
     res.render('home.ejs', { usuario: req.session.usuario });
 });
-
