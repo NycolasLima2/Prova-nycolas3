@@ -2,7 +2,7 @@
 -- Servidor:                     127.0.0.1
 -- Versão do servidor:           10.4.32-MariaDB - mariadb.org binary distribution
 -- OS do Servidor:               Win64
--- HeidiSQL Versão:              12.17.0.7270
+-- HeidiSQL Versão:              12.22.0.7382
 -- --------------------------------------------------------
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
@@ -15,72 +15,64 @@
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
 
--- Copiando estrutura do banco de dados para oficina_db
-DROP DATABASE IF EXISTS `oficina_db`;
-CREATE DATABASE IF NOT EXISTS `oficina_db` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci */;
-USE `oficina_db`;
+-- Copiando estrutura do banco de dados para mydb
+CREATE DATABASE IF NOT EXISTS `mydb` /*!40100 DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci */;
+USE `mydb`;
 
--- Copiando estrutura para tabela oficina_db.agendamento
-DROP TABLE IF EXISTS `agendamento`;
+-- Copiando estrutura para tabela mydb.agendamento
 CREATE TABLE IF NOT EXISTS `agendamento` (
-  `id_agendamento` int(11) NOT NULL AUTO_INCREMENT,
-  `data_agendamento` datetime NOT NULL,
+  `idAgendamento` int(11) NOT NULL AUTO_INCREMENT,
+  `Data` datetime NOT NULL,
   `servico` varchar(255) NOT NULL,
-  `id_veiculo` int(11) NOT NULL,
-  PRIMARY KEY (`id_agendamento`),
-  KEY `FK_agendamento_veiculo` (`id_veiculo`),
-  CONSTRAINT `FK_agendamento_veiculo` FOREIGN KEY (`id_veiculo`) REFERENCES `veiculo` (`id_veiculo`) ON DELETE NO ACTION ON UPDATE NO ACTION
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+  `Veiculo_idVeiculo` int(11) NOT NULL,
+  PRIMARY KEY (`idAgendamento`),
+  KEY `fk_Agendamento_Veiculo1_idx` (`Veiculo_idVeiculo`),
+  CONSTRAINT `fk_Agendamento_Veiculo1` FOREIGN KEY (`Veiculo_idVeiculo`) REFERENCES `veiculo` (`idVeiculo`) ON DELETE NO ACTION ON UPDATE NO ACTION
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
--- Copiando dados para a tabela oficina_db.agendamento: ~0 rows (aproximadamente)
+-- Exportação de dados foi desmarcado.
 
--- Copiando estrutura para tabela oficina_db.cliente
-DROP TABLE IF EXISTS `cliente`;
+-- Copiando estrutura para tabela mydb.cliente
 CREATE TABLE IF NOT EXISTS `cliente` (
-  `id_cliente` int(11) NOT NULL AUTO_INCREMENT,
+  `idCliente` int(11) NOT NULL AUTO_INCREMENT,
   `nome` varchar(100) NOT NULL,
-  `cpf` varchar(255) NOT NULL,
-  `telefone` varchar(20) NOT NULL,
+  `CPF` varchar(255) NOT NULL,
   `email` varchar(100) NOT NULL,
-  PRIMARY KEY (`id_cliente`),
-  UNIQUE KEY `cpf` (`cpf`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+  `telefone` varchar(20) DEFAULT NULL,
+  PRIMARY KEY (`idCliente`),
+  UNIQUE KEY `CPF_UNIQUE` (`CPF`),
+  UNIQUE KEY `email_UNIQUE` (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
--- Copiando dados para a tabela oficina_db.cliente: ~0 rows (aproximadamente)
+-- Exportação de dados foi desmarcado.
 
--- Copiando estrutura para tabela oficina_db.usuario
-DROP TABLE IF EXISTS `usuario`;
+-- Copiando estrutura para tabela mydb.usuario
 CREATE TABLE IF NOT EXISTS `usuario` (
-  `id_usuario` int(11) NOT NULL AUTO_INCREMENT,
+  `idUsuario` int(11) NOT NULL AUTO_INCREMENT,
   `nome` varchar(100) NOT NULL,
   `email` varchar(100) NOT NULL,
   `senha` varchar(255) NOT NULL,
-  PRIMARY KEY (`id_usuario`),
-  UNIQUE KEY `email` (`email`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+  PRIMARY KEY (`idUsuario`),
+  UNIQUE KEY `email_UNIQUE` (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
--- Copiando dados para a tabela oficina_db.usuario: ~2 rows (aproximadamente)
-INSERT INTO `usuario` (`id_usuario`, `nome`, `email`, `senha`) VALUES
-	(1, 'sd', 'admin@clinica.com', '$2b$10$hthzTjTOJjmZIMhUBiSKjOpjc4K6FEsoCIU/.UoHNeCGA/3WUnM3G'),
-	(2, 'Teste', 'teste@teste.com', '$2b$10$DiuiqG3sEct6NI643X10WOrzqtJ0dzjRYwuYda2xka3n6W8LZm5u2'),
-	(3, 'Anderson', 'anderson.gomes@sp.senai.br', '$2b$10$M7FmvPABk.ukuTSQWeeL3.lqwyEu5lgHbiwGtx/10cf3nvMHPIdyK');
+-- Exportação de dados foi desmarcado.
 
--- Copiando estrutura para tabela oficina_db.veiculo
-DROP TABLE IF EXISTS `veiculo`;
+-- Copiando estrutura para tabela mydb.veiculo
 CREATE TABLE IF NOT EXISTS `veiculo` (
-  `id_veiculo` int(11) NOT NULL AUTO_INCREMENT,
-  `placa` varchar(10) NOT NULL,
-  `id_cliente` int(11) NOT NULL DEFAULT 0,
-  `marca` varchar(50) NOT NULL,
+  `idVeiculo` int(11) NOT NULL AUTO_INCREMENT,
   `modelo` varchar(50) NOT NULL,
+  `marca` varchar(50) NOT NULL,
+  `Placa` varchar(10) NOT NULL,
   `ano` year(4) NOT NULL,
-  PRIMARY KEY (`id_veiculo`),
-  UNIQUE KEY `placa` (`placa`),
-  KEY `FK_veiculo_cliente` (`id_cliente`),
-  CONSTRAINT `FK_veiculo_cliente` FOREIGN KEY (`id_cliente`) REFERENCES `cliente` (`id_cliente`) ON DELETE NO ACTION ON UPDATE NO ACTION
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+  `idCliente` int(11) NOT NULL,
+  PRIMARY KEY (`idVeiculo`),
+  UNIQUE KEY `Placa_UNIQUE` (`Placa`),
+  KEY `fk_Veiculo_Cliente_idx` (`idCliente`),
+  CONSTRAINT `fk_Veiculo_Cliente` FOREIGN KEY (`idCliente`) REFERENCES `cliente` (`idCliente`) ON DELETE NO ACTION ON UPDATE NO ACTION
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
--- Copiando dados para a tabela oficina_db.veiculo: ~0 rows (aproximadamente)
+-- Exportação de dados foi desmarcado.
 
 /*!40103 SET TIME_ZONE=IFNULL(@OLD_TIME_ZONE, 'system') */;
 /*!40101 SET SQL_MODE=IFNULL(@OLD_SQL_MODE, '') */;

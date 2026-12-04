@@ -7,14 +7,14 @@
     <title>Novo Veículo - Oficina Mecânica</title>
 </head>
 <body class="pagina-interna">
-    <%- include('../partials/topo', { paginaAtiva: 'veiculos' }) %>
+    <%- include('../partials/topo', { paginaAtiva: 'veiculo' }) %>
     <main class="container">
         <div class="cabecalho-lista">
             <h2>Cadastrar Novo Cliente</h2>
-            <a href="/veiculos/lista" class="btn-voltar">Voltar à Lista</a>
+            <a href="/veiculo/lista" class="btn-voltar">Voltar à Lista</a>
         </div>
         <div class="form-card">
-            <form action="/veiculos/criar" method="POST">
+            <form action="/veiculo/criar" method="POST">
                 <label for="nome">Modelo do Veiculo:</label>
                 <input type="text" id="modelo" name="modelo" 
                 required placeholder="Digite o modelo do Veiculo"   >

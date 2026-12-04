@@ -10,12 +10,12 @@
     <%- include('../partials/topo', { paginaAtiva: 'veiculos' }) %>
         <main class="container">
         <div class="cabecalho-lista">
-            <h2>Lista de veiculos</h2>
-            <a href="/veiculos/criar.ejs" class="btn-novo">+ Novo Veiculo</a>
+            <h2>Lista de veiculo</h2>
+            <a href="/veiculo/criar" class="btn-novo">+ Novo Veiculo</a>
         </div>
 
         <!-- Recurso de Busca -->
-        <form action="/veiculos/listar" method="GET" class="form-busca">
+        <form action="/veiculo/listar" method="GET" class="form-busca">
             <input 
                 type="text" 
                 name="busca" 
@@ -24,7 +24,7 @@
             >
             <button type="submit">Buscar</button>
             <% if (busca) { %>
-                <a href="/veiculos/listar" class="btn-limpar">Limpar</a>
+                <a href="/veiculo/listar" class="btn-limpar">Limpar</a>
             <% } %>
         </form>
 
@@ -53,8 +53,8 @@
                             <td><%= dado.Placa %></td>
                             <td><%= dado.ano %></td>
                             <td class="acoes">
-                                <a href="/veiculos/editar/<%= dado.idVeiculo %>" class="btn-editar">Editar</a>
-                                <a href="/veiculos/apagar/<%= dado.idVeiculo %>" class="btn-apagar">Apagar</a>
+                                <a href="/veiculo/editar/<%= dado.idVeiculo %>" class="btn-editar">Editar</a>
+                                <a href="/veiculo/apagar/<%= dado.idVeiculo %>" class="btn-apagar">Apagar</a>
                             </td>
                         </tr>
                     <% } %>

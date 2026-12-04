@@ -7,11 +7,11 @@
     <title>Excluir Veículo - Oficina Mecânica</title>
 </head>
 <body class="pagina-interna">
-    <%- include('../partials/topo', { paginaAtiva: 'veiculos' }) %>
+    <%- include('../partials/topo', { paginaAtiva: 'veiculo' }) %>
     <main class="container">
         <div class="cabecalho-lista">
             <h2>Excluir Cliente</h2>
-            <a href="/veiculos/lista" class="btn-limpar">Voltar</a>
+            <a href="/veiculo/lista" class="btn-limpar">Voltar</a>
         </div>
 
         <div class="form-card">
@@ -19,10 +19,10 @@
             <p><strong>Modelo:</strong> <%= dado.modelo %></p>
             <p><strong>Placa:</strong> <%= dado.placa %></p>
 
-            <form action="/veiculos/apagar" method="POST" class="acoes-exclusao">
+            <form action="/veiculo/apagar" method="POST" class="acoes-exclusao">
                 <input type="hidden" name="id" value="<%= dado.id_cliente %>">
                 <button type="submit" class="btn-confirmar-exclusao">Confirmar Exclusão</button>
-                <a href="/veiculos/lista" class="btn-limpar">Cancelar</a>
+                <a href="/veiculo/lista" class="btn-limpar">Cancelar</a>
             </form>
         </div>
     </main>
