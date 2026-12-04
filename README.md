@@ -35,10 +35,11 @@ Projeto acadêmico em desenvolvimento para o gerenciamento de uma **Oficina Mec�
 - Criptografia e descriptografia de CPF com **AES-256-CBC** (`criptografarCPF` e `descriptografarCPF` em `app.js`).
 - **Módulo de Clientes (CRUD completo):** listagem com busca por nome ou e-mail (`GET /cliente/lista`), cadastro (`GET/POST /cliente/criar`), edição (`GET /cliente/editar/:id`, `POST /cliente/editar`) e exclusão (`GET /cliente/apagar/:id`, `POST /cliente/apagar`), com CPF criptografado no banco.
 - Estrutura inicial do banco de dados `oficina_db` (`database/oficina_db.sql`).
-
-### Em construção
 - Módulo de **Veículos** (`views/veiculos/` — telas `listar.ejs`, `criar.ejs`, `editar.ejs` e `apagar.ejs` criadas; aguardando implementação do conteúdo e rotas CRUD em `app.js`).
 - Módulo de **Agendamentos** (`views/agendamentos/` — telas `lista.ejs`, `criar.ejs`, `editar.ejs` e `apagar.ejs` criadas; aguardando implementação do conteúdo e rotas CRUD em `app.js`).
+### O que falta?
+- Correção de bugs no item Veiculos
+- Finalização e correção dos itens de "agendamento"
 
 ---
 
