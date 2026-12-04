@@ -8,6 +8,32 @@
 </head>
 <body class="pagina-interna">
     <%- include('../partials/topo', { paginaAtiva: 'veiculos' }) %>
+    <main class="container">
+        <div class="cabecalho-lista">
+            <h2>Editar Cliente</h2>
+            <a href="/veiculos/lista" class="btn-limpar">Voltar</a>
+        </div>
+
+        <div class="form-card">
+            <form action="/veiculos/editar" method="POST">
+                <input type="hidden" name="id" value="<%= dado.idVeiculo %>">
+
+                <label for="modelo">Modelo</label>
+                <input type="text" name="modelo" id="modelo" required value="<%= dado.modelo %>">
+
+                <label for="marca">Marca</label>
+                <input type="text" name="marca" id="marca" required value="<%= dado.marca %>">
+
+                <label for="placa">Placa</label>
+                <input type="text" name="placa" id="placa" value="<%= dado.placa %>">
+
+                <label for="ano">Ano</label>
+                <input type="date" name="Ano" id="ano" value="<%= dado.ano %>">
+
+                <button type="submit">Salvar Alterações</button>
+            </form>
+        </div>
+    </main>
     <%- include('../partials/rodape') %>
 </body>
 </html>

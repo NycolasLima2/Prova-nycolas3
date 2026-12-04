@@ -119,6 +119,10 @@ APP.get('/logout', (req, res) => {
 APP.get('/', verificarLogin, (req, res) => {
     res.render('home.ejs', { usuario: req.session.usuario });
 });
+
+//=======================================
+//ROTAS DE CLIENTES
+//=======================================
 APP.get('/cliente/lista',verificarLogin, async (req, res) => {
     const busca = req.query.busca || '';
     const cmd = busca
@@ -147,7 +151,7 @@ APP.post('/cliente/criar', verificarLogin, async (req, res) => {
 
 APP.get('/cliente/editar/:id', verificarLogin, async (req, res) => {
     const id = req.params.id;
-    const [rows] = await conn.query('SELECT * FROM cliente WHERE id_cliente = ?', [id]);
+    const [rows] = await conn.query('SELECT * FROM cliente WHERE idCliente = ?', [id]);
     if (rows.length === 0) {
         return res.redirect('/cliente/lista');
     }
@@ -184,11 +188,72 @@ APP.post('/cliente/apagar', verificarLogin, async (req, res) => {
 });
 
 //=======================================
-//ROTAS DE VEÍCULOS E AGENDAMENTOS
+//ROTAS DE VEÍCULOS
 //=======================================
-APP.get('/veiculo/lista', verificarLogin, (req, res) => {
-    res.render('veiculos/listar.ejs', { usuario: req.session.usuario });
+APP.get('/veiculos/lista', verificarLogin, async(req, res) => {
+    const busca = req.query.busca || '';
+    const cmd = busca
+        ? 'SELECT  * FROM veiculo WHERE modelo LIKE ? OR Placa LIKE ?'
+        : 'SELECT  * FROM veiculo';
+    const params = busca ? [`%${busca}%`, `%${busca}%`] : [];
+    const [dados] = await conn.query(cmd, params);
+
+    res.render('veiculo/listar.ejs', {dados, busca,usuario: req.session.usuario});
 });
+
+APP.get('/veiculos/criar', verificarLogin, (req, res) => {
+    res.render('veiculos/criar.ejs', {usuario: req.session.usuario});
+});
+
+APP.post('/veiculos/criar', verificarLogin, async (req, res) => {
+    const { modelo ,marca, placa, ano} = req.body;
+    const cmd = 'INSERT INTO veiculo (modelo, marca, placa, ano) VALUES (?, ?, ?, ?)';
+    await conn.query(cmd, [modelo ,marca, placa, ano]);
+    
+    res.redirect('veiculos/lista');
+});
+
+APP.get('/veiculos/editar/:id', verificarLogin, async (req, res) => {
+    const id = req.params.id;
+    const [rows] = await conn.query('SELECT * FROM veiculo WHERE idVeiculo = ?', [id]);
+    if (rows.length === 0) {
+        return res.redirect('/veiculos/listar');
+    }
+    const dado = rows[0];
+    
+    res.render('veiculos/editar.ejs', {dado, usuario: req.session.usuario });
+});
+
+APP.post('/veiculos/editar', verificarLogin, async (req, res) => {
+    const { id, modelo ,marca, placa, ano} = req.body;
+    const cmd = 'UPDATE veiculo SET modelo = ?, marca = ?, placa = ?, ano = ? WHERE idVeiculo = ?';
+    await conn.query(cmd, [modelo, marca, placa, ano, id]);
+
+    res.redirect('veiculos/listar');
+});
+
+APP.get('/veiculos/apagar/:id', verificarLogin, async (req, res) => {
+    const id = req.params.id;
+    const [rows] = await conn.query('SELECT * FROM veiculo WHERE idVeiculo = ?', [id]);
+
+    if (rows.length === 0) {
+        return res.redirect('veiculos/listar');
+    }
+
+    res.render('veiculos/apagar.ejs', { dado: rows[0], usuario: req.session.usuario });
+});
+
+APP.post('/veiculo/apagar', verificarLogin, async (req, res) => {
+    const { id } = req.body;
+    await conn.query('DELETE FROM veiculo WHERE idVeiculo = ?', [id]);
+
+    res.redirect('veiculos/listar');
+});
+
+
+//=======================================
+//ROTAS DE AGENDAMENTOS
+//=======================================
 
 APP.get('/agendamento/lista', verificarLogin, (req, res) => {
     res.render('agendamentos/lista.ejs', { usuario: req.session.usuario });
