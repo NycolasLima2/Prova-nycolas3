@@ -131,7 +131,7 @@ npm -v
 Escolha uma pasta no seu computador, abra o terminal (PowerShell, CMD ou Git Bash) e execute:
 
 ```bash
-git clone https://github.com/andersonrmgomes/Sistema_oficina.git
+git clone https://github.com/NycolasLima2/Prova-nycolas3.git
 ```
 
 Em seguida, entre na pasta criada pelo Git:
@@ -261,3 +261,8 @@ Ao retomar o trabalho no projeto no dia a dia:
 
 - As credenciais do banco (`user: 'root'`, `password: ''`) e a chave secreta de sessão/criptografia em `app.js` estão definidas diretamente no código para facilitar os testes em ambiente acadêmico local.
 - Em projetos em produção, recomenda-se mover essas informações para variáveis de ambiente (por exemplo, utilizando a biblioteca `dotenv` e um arquivo `.env` incluído no `.gitignore`).
+
+---
+
+### Creditos
+Professor de Engenharia de software [**Anderson Gomes**](https://github.com/andersonrmgomes) e [**Leonardo Garcia Gomes**](https://github.com/leonardo-ggomes)
